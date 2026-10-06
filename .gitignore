@@ -1,0 +1,21 @@
+# Local secrets and camera details
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+*serial*
+
+# Python virtual environments and local settings
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.python-version
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
