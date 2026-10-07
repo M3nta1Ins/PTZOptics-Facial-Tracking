@@ -1,21 +1,37 @@
-# Local secrets and camera details
-.env
-.env.*
-!.env.example
-*credentials*
-*secret*
-*serial*
-
-# Python virtual environments and local settings
+# Python virtual environments and bytecode
 .venv/
 venv/
 env/
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
 .python-version
 
-# Editor and operating system files
+# Local ChatGPT project context and synced source material
+/AGENTS.md
+/sources/
+
+# Local-only settings, credentials, and environment files
+.env
+.env.*
+!.env.example
+camera_config.toml
+config.toml
+*.secret
+*credentials*
+*secret*
+*serial*
+
+# Editor and operating-system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local captures, logs, and downloaded models
+captures/
+logs/
+models/
+*.log

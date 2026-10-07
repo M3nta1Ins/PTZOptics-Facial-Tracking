@@ -1,0 +1,22 @@
+# Safe starter profile for the camera on the first computer.
+# Copy this to camera_config.toml on each computer and adjust local values.
+# camera_config.toml is ignored by Git and is not read by the current preview tools yet.
+
+[camera]
+name = "PTZopticscamera"
+host = "10.1.10.192"
+reported_model = "F16.HI"
+
+[video]
+# 0 commonly means the first webcam/capture device. Change on the other PC if needed.
+source = "0"
+width = 1280
+height = 720
+
+[control]
+# Keep disabled until the camera's own web UI confirms firmware and supported protocol.
+enabled = false
+protocol = "disabled"
+http_port = 80
+visca_tcp_port = 5678
+visca_udp_port = 1259

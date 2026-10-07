@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ptzoptics-facial-tracker"
+version = "0.1.0"
+description = "Staged facial tracking project for a PTZOptics camera"
+requires-python = ">=3.12,<3.13"
+
+[tool.setuptools]
+package-dir = {"" = "SRC"}
+
+[tool.setuptools.packages.find]
+where = ["SRC"]
