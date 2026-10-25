@@ -71,7 +71,7 @@ The probe checks HTTP/HTTPS and common TCP ports and performs a local UDP route 
 
 - PTZ movement is not implemented. Do not assume that a responding port means a command is safe or supported.
 - Never commit camera passwords, API keys, serial numbers, private network addresses, local settings, screenshots, logs, or recordings.
-- Keep computer-specific values in camera_config.toml or other local files that are ignored by Git. Review the complete change list before committing.
+- The current tools do not need a settings file. Do not store private camera details in the repository.
 - Do not expose a camera directly to the public internet for this project.
 
 ## Contributing
