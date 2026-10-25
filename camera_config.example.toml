@@ -1,20 +1,20 @@
-# Safe starter profile for the camera on the first computer.
-# Copy this to camera_config.toml on each computer and adjust local values.
-# camera_config.toml is ignored by Git and is not read by the current preview tools yet.
+# Generic example only; replace these local values after checking your own camera.
+# Copy this file to camera_config.toml and keep the local copy out of Git.
+# The current preview and discovery commands use command-line options instead.
 
 [camera]
-name = "PTZopticscamera"
-host = "10.1.10.192"
-reported_model = "F16.HI"
+name = "Example PTZOptics camera"
+host = "192.0.2.10"
+reported_model = "confirm locally"
 
 [video]
-# 0 commonly means the first webcam/capture device. Change on the other PC if needed.
+# Common device indexes are 0, 1, and 2. Check the device connected to this computer.
 source = "0"
 width = 1280
 height = 720
 
 [control]
-# Keep disabled until the camera's own web UI confirms firmware and supported protocol.
+# PTZ control is not implemented. Leave disabled.
 enabled = false
 protocol = "disabled"
 http_port = 80
