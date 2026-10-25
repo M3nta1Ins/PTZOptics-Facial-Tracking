@@ -78,4 +78,8 @@ The probe checks HTTP/HTTPS and common TCP ports and performs a local UDP route 
 
 Questions, ideas, documentation, code, and careful testing feedback are welcome. Use [Discussions](https://github.com/M3nta1Ins/PTZOptics-Facial-Tracking/discussions) for questions and proposals, and [Issues](https://github.com/M3nta1Ins/PTZOptics-Facial-Tracking/issues) for specific bugs or tasks. See [CONTRIBUTING.md](CONTRIBUTING.md) for review and privacy guidance.
 
+## Move to another computer
+
+Follow the step-by-step [computer transfer guide](GITHUB_AND_TRANSFER.md).
+
 A software license has not been selected yet. Until a LICENSE file is added, do not assume that the code is licensed for reuse or redistribution.
