@@ -12,9 +12,9 @@ This page describes the current code and points to the step-by-step installation
 
 Before planning camera control, confirm the exact camera model, firmware, and enabled control protocols using the camera's own interface and the manufacturer's documentation. Do not use movement commands while compatibility is unknown. Do not include camera credentials, serial numbers, or private network details in questions, logs, screenshots, or repository files.
 
-## Local settings
+## Configuration
 
-The camera_config.example.toml file contains generic example values. Copy it to camera_config.toml for local use and edit that local copy only. The local configuration file is ignored by Git, and the current preview and discovery commands use command-line options rather than reading it.
+The current tools take settings on the command line; no camera configuration file is required. Keep any personal camera notes or local settings out of the repository. Never commit passwords, API keys, serial numbers, or private network addresses.
 
 ## Development notes
 
