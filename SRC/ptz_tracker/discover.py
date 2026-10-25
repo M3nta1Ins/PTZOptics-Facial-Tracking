@@ -8,7 +8,11 @@ from urllib.request import Request, urlopen
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="10.1.10.192")
+    parser.add_argument(
+        "--host",
+        required=True,
+        help="Camera IP address or hostname on your local network",
+    )
     args = parser.parse_args()
     host = args.host
 
