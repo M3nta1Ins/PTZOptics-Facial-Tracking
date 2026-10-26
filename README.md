@@ -61,7 +61,7 @@ python -m ptz_tracker.video_test --help
 Only run this from a computer that is allowed to access the camera's local network. Replace the reserved example address with the camera's address on your own network:
 
 ~~~powershell
-ping 192.0.2.10
+ping 000.0.0.00
 python -m ptz_tracker.discover --host 192.0.2.10
 ~~~
 
