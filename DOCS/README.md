@@ -1,6 +1,6 @@
 # Project notes
 
-Use the root [README](../README.md) for installation steps and commands. This page summarizes the code and development guidance.
+Use the root [README](../README.md) for installation steps and commands. This page summarizes the code and development guidance. See the [development roadmap](ROADMAP.md) for future goals and official camera protocol references.
 
 ## Current capabilities
 
