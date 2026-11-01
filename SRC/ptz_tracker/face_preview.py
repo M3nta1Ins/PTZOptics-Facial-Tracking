@@ -44,7 +44,7 @@ def main():
     }
 
     detector = mp.solutions.face_detection.FaceDetection(
-        model_selection=0,
+        model_selection=1,
         min_detection_confidence=args.confidence,
     )
     previous = time.perf_counter()
