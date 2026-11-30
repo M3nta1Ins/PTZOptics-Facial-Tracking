@@ -1,92 +1,69 @@
 # PTZOptics Facial Tracking
 
-**Work in progress.** This project is being built in stages for experimenting with face detection and, eventually, safe PTZ camera tracking.
+A Windows preview app for face detection and optional PTZ camera tracking. The program and Windows download are in this existing repository; you do not need to create another one.
 
-## Current status
+## Start here: preview the app on the broadcast PC
 
-The current code can preview a camera or video stream, detect faces in each frame, and check whether an explicitly supplied host responds on common web and control ports. Face detection is a visual preview only. The program does **not** track a person across frames or send pan, tilt, or zoom commands. Nothing in this version should move a camera.
+The laptop used for this chat is not connected to the camera network. Do these steps on the **broadcast PC** with a responsible adult or broadcast supervisor nearby. The first test only opens video and detects faces; it does not move the camera.
 
-## What is included
+1. Download `PTZFacialTracker-Windows-x64-preview-v0.1.0-preview1.zip` from the [Windows preview release](https://github.com/M3nta1Ins/PTZOptics-Facial-Tracking/releases/tag/v0.1.0-preview1).
+2. Copy the ZIP to the broadcast PC using an approved USB drive or shared folder, then extract it. Keep the entire `PTZFacialTracker` folder together; the EXE needs the other files beside it.
+3. Open `START_HERE_15_MINUTES.md` in that folder and follow its preview-only steps.
+4. Leave **Enable camera pan/tilt tracking** unchecked. Do not enter camera credentials during the preview test.
 
-- **Video preview:** Opens a camera or video source and shows its image size and approximate frame rate.
-- **Face detection preview:** Uses MediaPipe to find faces frame by frame and draw boxes with confidence scores. Detection runs on the computer running the program; the preview does not save frames or detection results.
-- **Network reachability check:** Performs read-only checks against a host you specify. A response does not confirm that the camera supports a particular control protocol.
-- **Planned work:** Validate supported camera streams, then investigate continuous face tracking and carefully bounded PTZ controls as separate stages.
+The app folder is about 621 MB and the program is unsigned. If Windows displays a security warning, stop and ask the broadcast supervisor or IT staff to check it. Do not turn off Windows security or bypass the warning.
 
-## Requirements
+## What the program does
 
-- Windows 10 or 11, 64-bit
-- 64-bit Python 3.12
-- Git for Windows
-- A webcam, capture device, or compatible video stream for preview
+- Shows video from USB/UVC capture devices and video streams supported by the local OpenCV backend.
+- Detects faces locally with MediaPipe and follows a face position across frames. It does not identify a person. The program does not save or upload video.
+- Offers a read-only network check for a host supplied by the user.
+- Includes an optional ONVIF **pan and tilt only** adapter. The adapter checks that a camera advertises a supported continuous pan/tilt capability before it can send movement.
+- Provides a Windows desktop app and PowerShell command-line tools that use the same tracking code.
 
-Dependencies are pinned in requirements.txt. Each computer needs its own .venv; do not copy or commit a virtual environment.
+## Camera compatibility and movement safety
 
-## Install on Windows
+PTZ cameras do not all use the same control protocol. This build supports only ONVIF cameras that expose a compatible media profile and bidirectional continuous pan/tilt velocity range. VISCA-only and vendor-specific interfaces are not supported. Zoom, focus, and presets are not controlled.
 
-Open PowerShell and run:
+Movement starts disabled. The app has additional confirmations and limits, but those safeguards do not prove that a camera is safe or compatible. Mocked software checks passed, but this project has **not moved or verified a physical PTZ camera**. Any physical movement test must be planned and operated by a responsible adult broadcast supervisor after checking the exact camera documentation. Keep the area clear and the camera's physical stop control ready. The 15-minute quick start is preview-only.
+
+See [camera compatibility](DOCS/COMPATIBILITY.md), [test findings](DOCS/FINDINGS.md), and [broadcast PC instructions](DOCS/WINDOWS_BROADCAST_PC.md) for details and limitations.
+
+## Use the source with PowerShell
+
+This optional path is for someone comfortable installing Python. Use 64-bit Python 3.12 on Windows. From the repository folder:
 
 ```powershell
-git clone https://github.com/M3nta1Ins/PTZOptics-Facial-Tracking.git
-Set-Location ./PTZOptics-Facial-Tracking
-py -3.12 --version
 py -3.12 -m venv .venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-./.venv/Scripts/Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows-py312.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
 ```
 
-The execution-policy command applies only to that PowerShell window. In a new window, return to the project folder and activate the environment again:
+Start with preview only:
 
 ```powershell
-Set-Location ./PTZOptics-Facial-Tracking
-./.venv/Scripts/Activate.ps1
+.\.venv\Scripts\ptz-tracker-video.exe --source 0
+.\.venv\Scripts\ptz-tracker-faces.exe --source 0
+.\.venv\Scripts\ptz-tracker-run.exe --source 0
+.\.venv\Scripts\ptz-tracker-app.exe
 ```
 
-## Try the video preview
+Try video source `1` or `2` if `0` is not the capture device. Press **Q** to stop the command-line preview. Keep the app's movement option off. If Windows or workplace policy blocks a step, stop and ask the broadcast supervisor or IT staff; do not lower system security settings.
 
-Connect a camera or capture device, then run:
+## Build the Windows app
 
-```powershell
-python -m ptz_tracker.video_test --source 0
-```
+After the source version works, run `build_windows_app.ps1` from the repository folder. It creates `dist\PTZFacialTracker`. Distribute the complete folder, not just `PTZFacialTracker.exe`. The build includes the `DOCS` folder and third-party notices. PyInstaller makes the app easier to run without Python; it does not hide or protect the Python implementation.
 
-If source 0 is not the right device, try 1 or 2. Press **Q** to close the window. Use ```python -m ptz_tracker.video_test --help``` for its width and height options.
+## Test status and future work
 
-## Try face detection
+The app was built on Windows 11 with Python 3.12.10. Source checks, command help, mocked ONVIF requests and stop behavior passed. The packaged EXE stayed open during an eight-second startup check. That did not test video or face detection in the packaged app. No physical camera movement has been tested. The development laptop cannot reach the broadcast PC's camera.
 
-Run:
+The macOS app is a lower-priority future task and has not been built or tested. See [the macOS roadmap](DOCS/MACOS_ROADMAP.md).
 
-```powershell
-python -m ptz_tracker.face_preview --source 0
-```
+## Privacy and project license
 
-The preview shows detected faces and confidence scores. Optional settings are ```--rotate 90``` (also accepts 0, 180, or 270) and ```--confidence 0.6``` (a value from 0 to 1). Press **Q** to close it. Face detection is not person tracking, and the program does not control camera movement.
+Face detection runs locally. No telemetry or video upload is implemented. Never upload camera passwords, private addresses, serial numbers, credential-bearing video URLs, private screenshots, or recordings. `camera_config.example.toml` is illustrative only; the app does not read it as active settings.
 
-## Check camera network reachability
+The project does not yet have a selected license for its own source. Do not assume public access gives permission to reuse or redistribute that source. Third-party components have separate licenses; the full collected notices are in [DOCS/THIRD_PARTY_LICENSES.txt](DOCS/THIRD_PARTY_LICENSES.txt) and the summary is in [DOCS/THIRD_PARTY_NOTICES.md](DOCS/THIRD_PARTY_NOTICES.md).
 
-Only run this from a computer that is allowed to access the camera's local network. Replace the example address with the camera's address on your own network:
-
-```powershell
-ping 192.0.2.10
-python -m ptz_tracker.discover --host 192.0.2.10
-```
-
-The address above is reserved for documentation; it is only a placeholder. The probe checks HTTP/HTTPS and common TCP ports. Its UDP route check sends no datagram. It sends no login credentials or movement commands. Results indicate reachability only; confirm the camera model, firmware, and supported protocols in the manufacturer's documentation.
-
-## Safety and privacy
-
-- Face preview is processed on the computer running it. The program does not save frames or detection results.
-- PTZ movement is not implemented. Do not assume a responding port means a command is safe or supported.
-- Never commit camera passwords, API keys, serial numbers, private network addresses, local settings, screenshots, logs, or recordings.
-- Do not expose a camera directly to the public internet for this project.
-
-## Contributing
-
-Questions, ideas, documentation, careful testing feedback, and code contributions are welcome. Use [Discussions](https://github.com/M3nta1Ins/PTZOptics-Facial-Tracking/discussions) for questions and proposals, and [Issues](https://github.com/M3nta1Ins/PTZOptics-Facial-Tracking/issues) for specific bugs or tasks. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidance.
-
-## Move to another computer
-
-Follow the [computer transfer guide](GITHUB_AND_TRANSFER.md). A software license has not been selected yet, so do not assume the code is licensed for reuse or redistribution.

@@ -1,4 +1,4 @@
-# Python environments and generated files
+# Python virtual environments and bytecode
 .venv/
 venv/
 env/
@@ -8,16 +8,23 @@ __pycache__/
 build/
 dist/
 .python-version
+*.spec
+PTZ_Facial_Tracker_Build_Review.zip
 
-# Local settings and secrets
+# Local ChatGPT project context and synced source material
+/AGENTS.md
+/sources/
+
+# Local-only settings, credentials, and environment files
 .env
 .env.*
 !.env.example
 camera_config.toml
-config.local.toml
+config.toml
 *.secret
-credentials/
-secrets/
+*credentials*
+*secret*
+*serial*
 
 # Editor and operating-system files
 .vscode/
@@ -25,8 +32,9 @@ secrets/
 .DS_Store
 Thumbs.db
 
-# Local output and downloaded assets
+# Local captures, logs, and downloaded models
 captures/
 logs/
 models/
 *.log
+

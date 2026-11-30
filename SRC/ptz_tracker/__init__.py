@@ -1,1 +1,2 @@
-"""PTZOptics facial tracking project; camera movement is not enabled yet."""
+"""Vendor-neutral facial tracking foundation; camera movement stays disabled."""
+

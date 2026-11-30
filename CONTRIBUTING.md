@@ -11,14 +11,15 @@ Thank you for helping improve PTZOptics Facial Tracking. Questions, suggestions,
 ## Before submitting a change
 
 1. Read the root README and the project notes in DOCS/README.md.
-2. Check that your change matches the current project status. Facial tracking and PTZ control are not implemented yet.
+2. Check that your change matches the current project status. Face detection/tracking and an opt-in ONVIF pan/tilt adapter exist, but physical PTZ behavior has not been verified on a camera.
 3. Describe the checks you performed. Do not say that something works with a camera unless you tested it on the named model and setup.
 4. Review every changed file before committing.
 
 ## Protect private information
 
-Do not commit camera passwords, API keys, serial numbers, private network addresses, local camera configuration, screenshots showing account or camera details, captured video, or unredacted logs. Keep local values in ignored files such as camera_config.toml. Never post credentials in an Issue or Discussion.
+Do not commit camera passwords, API keys, serial numbers, private network addresses, local camera configuration, screenshots showing account or camera details, captured video, or unredacted logs. `camera_config.example.toml` is illustrative and is not loaded by the app. Never post credentials in an Issue or Discussion.
 
 ## License status
 
 This repository does not currently include a software license. Please do not assume that the code is licensed for reuse or redistribution until the project owner adds a license.
+

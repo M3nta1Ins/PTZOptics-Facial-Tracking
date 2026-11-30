@@ -1,5 +1,6 @@
-# Runtime packages currently used by the project (Python 3.12, Windows x64).
-# MediaPipe 0.10.21 uses NumPy 1.x; keep the major version compatible.
+# Python 3.12 starter dependencies. Pins keep installs repeatable across supported OSes.
 numpy==1.26.4
-opencv-python==4.11.0.86
+opencv-contrib-python==4.11.0.86
 mediapipe==0.10.21
+onvif-zeep-async==4.3.0
+

@@ -1,44 +1,25 @@
 # Development roadmap
 
-**Work in progress.** This document lists future goals. It does not describe features that are already implemented. For current commands and setup, see the root [README](../README.md).
+This roadmap lists follow-up work, not claims that a feature has already been verified.
 
-## Current stage
+## Current stage: Windows preview
 
-The project has a video preview, a frame-by-frame face detection preview, and a read-only network reachability probe. Face detection draws boxes and confidence scores; it does not follow a person across frames. No code in the current version sends PTZ movement commands or saves preview video.
+The repository has a Windows desktop app, PowerShell commands, local face detection and tracking, a preview bundle, and an opt-in ONVIF pan/tilt adapter. Software paths were checked with mocks and a short packaged-app startup check. A physical PTZ camera has not been moved or verified. Compatibility varies by model, firmware, protocol configuration, video backend, and capture device.
 
-## Planned stages
+## Next stages
 
-1. **Confirm video and detection behavior.** Use a webcam, capture device, or supported stream. Measure preview performance and check face detection before connecting any movement behavior.
-2. **Verify camera compatibility.** Confirm the exact camera model, firmware, enabled control protocol, and configured transport using the camera interface and matching manufacturer documentation. A reachable port alone does not establish protocol support.
-3. **Add any status query separately.** If the exact camera documentation supports a safe read-only status request, implement and verify it without movement commands.
-4. **Design manual movement controls.** Only after compatibility is confirmed, add a separate, user-controlled, momentary movement test with conservative bounds and an immediate physical or software stop path. Verify stop behavior before automatic control.
-5. **Add guarded tracking in its own stage.** Keep camera capture, face processing, and command sending independent so delays cannot stall video. Use a dead zone, smoothing, bounded command rate, and manual override. Stop movement when the face is lost, frames become stale, an error occurs, the program closes, or the user overrides it.
-6. **Consider zoom and integrations later.** Add zoom or OBS integration only after the relevant model-supported behavior is independently verified. Automatic zoom should remain off by default.
+1. **Run the supervised broadcast-PC preview.** Confirm the right video source opens and face detection is visible before considering movement.
+2. **Document one exact camera setup.** Record only public-safe model-family, firmware, protocol, and outcome details in `COMPATIBILITY.md`. Never commit credentials, IP addresses, serial numbers, or private streams.
+3. **Complete supervised ONVIF commissioning.** Verify supported capability discovery, direction, conservative speed, and Stop behavior with a trusted broadcast supervisor, a clear movement area, and physical stop control.
+4. **Improve compatibility.** Add separately tested adapters for specific protocols and devices only when there is a safe, documented interface. Do not infer support from a reachable port.
+5. **Improve release packaging.** Verify third-party license texts and notices for every bundled dependency, then consider signing and a smaller installer.
+6. **Build for macOS.** Test permissions, camera capture, ONVIF access, and packaging on real Macs. See `MACOS_ROADMAP.md`.
 
-## Performance and reliability goals
+## Ongoing reliability goals
 
-- Start with modest capture resolution and measure frame rate; do not process faster than frames arrive.
-- Keep only the newest useful frame so slow processing cannot build up delay.
-- Keep network command delays from blocking video capture or display.
-- Stop safely on lost faces, stale frames, timeouts, errors, shutdown, and manual override.
-- Keep camera credentials out of source control. If authentication becomes necessary, use the documented method and handle credentials locally.
+- Keep movement disabled by default and limited to capabilities advertised by the camera.
+- Stop on target loss, stale frames, control errors, application shutdown, and manual stop.
+- Keep camera capture, face processing, and movement requests responsive when one component stalls.
+- Record exact reproduction steps and limitations for every compatibility claim.
+- Keep all camera credentials and private network information local.
 
-## Current source files
-
-- SRC/ptz_tracker/face_preview.py — frame-by-frame face detection preview.
-- SRC/ptz_tracker/video_test.py — camera or video preview with frame size and FPS.
-- SRC/ptz_tracker/discover.py — read-only reachability checks for a host supplied by the user.
-- requirements.txt — pinned runtime packages.
-- pyproject.toml — Python package configuration for editable installation.
-
-## Official protocol references
-
-Read the guide for the selected protocol and verify support for the exact camera model and firmware before implementing any control:
-
-- [PTZOptics developer documentation](https://docs.ptzoptics.com/dev/)
-- [Choose a camera control protocol](https://docs.ptzoptics.com/dev/guides/choosing-a-control-protocol/)
-- [HTTP API getting started](https://docs.ptzoptics.com/dev/guides/http-api-getting-started/)
-- [VISCA getting started](https://docs.ptzoptics.com/dev/guides/visca-api-getting-started/)
-- [HTTP movement reference](https://docs.ptzoptics.com/dev/http-api/movement/)
-
-These references describe protocol families and commands; they do not establish that a particular command is safe or supported by every model. Keep the repository's current safety limits in place while the project is under development.

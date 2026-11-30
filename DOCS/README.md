@@ -1,24 +1,28 @@
 # Project notes
 
-Use the root [README](../README.md) for installation steps and commands. This page summarizes the code and development guidance. See the [development roadmap](ROADMAP.md) for future goals and official camera protocol references.
+Start with the root [README](../README.md) for the simplest Windows setup. The app has a desktop version and PowerShell command-line tools. The packaged Windows preview does not require Python, and the same repository includes the source and build instructions.
 
-## Current capabilities
+## Current software
 
-- SRC/ptz_tracker/face_preview.py uses MediaPipe to detect faces in each frame and draw boxes with confidence scores. It accepts a camera index or video stream URL, plus rotation and confidence options. It does not identify or follow the same person across frames, save video, or control PTZ movement.
-- SRC/ptz_tracker/video_test.py opens a camera or video source and displays frame size and approximate FPS. It supports width and height options and does not run face detection or control PTZ movement.
-- SRC/ptz_tracker/discover.py checks HTTP/HTTPS and common TCP ports for a host you explicitly provide. Its UDP route check sends no datagram. A responding port does not prove that a camera protocol is supported.
+- `SRC/ptz_tracker/video_test.py` opens a video source and reports frame size and approximate frame rate.
+- `SRC/ptz_tracker/face_preview.py` detects faces and draws boxes and confidence scores.
+- `SRC/ptz_tracker/tracking.py` estimates a face's position between frames for the live tracker. It does not identify a person.
+- `SRC/ptz_tracker/live.py` combines video, tracking, and optional ONVIF pan/tilt control.
+- `SRC/ptz_tracker/onvif_adapter.py` checks camera capabilities and builds limited ONVIF movement requests.
+- `SRC/ptz_tracker/discover.py` runs a read-only connectivity check for a host supplied by the user.
+- `SRC/ptz_tracker/app.py` provides the Windows desktop interface; `cli.py` provides PowerShell commands.
 
-## Camera compatibility and safety
+## Camera support and safe testing
 
-Before planning camera control, confirm the exact model, firmware, and enabled protocols using the camera interface and manufacturer documentation. Face detection is only a preview in this version; do not use movement commands. Do not include camera credentials, serial numbers, or private network details in questions, logs, screenshots, or repository files.
+Preview video and face detection do not move a camera. Optional movement supports only ONVIF cameras that advertise a compatible profile and bidirectional continuous pan/tilt velocity range. VISCA-only and vendor-specific interfaces are not supported by this build. Zoom, focus, and preset commands are not implemented.
 
-## Configuration
+Movement is disabled by default. The CLI requires `--enable-motion`, a password prompt, and typing `MOVE CAMERA`; the app requires an explicit checkbox and confirmation. Keep a trusted broadcast supervisor present for any physical movement test, clear the movement area, and keep the camera's physical stop control available. The development checks used mocks; no physical camera has been moved or verified by this project yet.
 
-The current tools take settings on the command line; no camera configuration file is required. Keep personal camera notes and local settings out of the repository. Never commit passwords, API keys, serial numbers, or private network addresses.
+Read [the compatibility matrix](COMPATIBILITY.md), [test findings](FINDINGS.md), and [broadcast PC instructions](WINDOWS_BROADCAST_PC.md) before any camera setup. Never add credentials, private addresses, serial numbers, private stream URLs, or recordings to an issue or repository file.
 
-## Development notes
+## Development and distribution
 
-- Python 3.12 on 64-bit Windows is the supported setup described by the repository.
-- Dependencies are listed in requirements.txt. Keep that file limited to packages used by current code or required by its active dependencies.
-- Create a separate .venv on each computer; do not copy it between machines or commit it.
-- Describe what you checked when proposing a change. Do not claim a camera workflow is tested unless it was tested with the stated hardware and setup.
+Use the root README and `requirements-windows-py312.lock` to set up Python 3.12 on Windows. Run `build_windows_app.ps1` to create the complete one-folder app. Distribute the folder together; the EXE alone is not sufficient. PyInstaller does not hide or protect the Python implementation.
+
+The project owner has not selected a license for the project's own source. Do not assume others may reuse or redistribute it. Third-party dependency licenses are separate; see [third-party notices](THIRD_PARTY_NOTICES.md). The macOS app is a future task; see [the macOS roadmap](MACOS_ROADMAP.md).
+

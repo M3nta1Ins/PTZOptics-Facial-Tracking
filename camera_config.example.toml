@@ -1,0 +1,22 @@
+# Vendor-neutral example profile. Copy to camera_config.toml for local settings.
+# Do not commit local credentials, camera addresses, or device identifiers.
+
+[camera]
+name = "My PTZ camera"
+host = "192.0.2.10" # Documentation-only example address; replace locally.
+reported_model = "unknown"
+
+[video]
+# 0 commonly means the first webcam/capture device. Change on the other PC if needed.
+source = "0"
+width = 1280
+height = 720
+
+[control]
+# Keep disabled until the camera's own web UI confirms firmware and supported protocol.
+enabled = false
+protocol = "disabled"
+http_port = 80
+visca_tcp_port = 5678
+visca_udp_port = 1259
+
